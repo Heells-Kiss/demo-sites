@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Автосервис Рессора в Сургуте</title>
+<meta name="description" content="Ремонт ходовой, компьютерная диагностика, замена масла, развал-схождение, стартеры и генераторы. Улица Рационализаторов, 19. Пн–сб 9:00&#8288;–&#8288;19:00.">
+<meta name="theme-color" content="#0e1116">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sm/facade.webp" imagesrcset="img/sm/facade.webp 800w, img/facade.webp 1600w" imagesizes="100vw">
+<style>
+/* ===== Цвета под бизнес: меняются только здесь ===== */
+:root{
+  --bg:#0e1116;          /* основной тёмный фон */
+  --bg-2:#141921;        /* второй тёмный фон (чередование секций) */
+  --surface:#1b222c;     /* карточки на тёмном */
+  --line:rgba(255,255,255,.09);
+  --ink:#eef2f7;         /* текст на тёмном */
+  --muted:#9aa6b6;       /* вторичный текст на тёмном */
+  --light:#f2f4f7;       /* светлая секция (услуги) */
+  --light-card:#ffffff;
+  --light-ink:#121820;
+  --light-muted:#5d6878;
+  --brand:#1b4aa6;       /* фирменный цвет (вывеска) */
+  --brand-2:#12306f;
+  --accent:#ff5a4d;      /* акцент: кнопки, цифры */
+  --accent-2:#ff7a6b;
+  --accent-ink:#141414;  /* текст на акцентной кнопке */
+  --route-ink:#ffffff;   /* текст абзаца на плашке «Как добраться» (градиент brand-2→brand) */
+  --radius:18px;
+  --wrap:1200px;
+  --head-h:68px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+section{scroll-margin-top:calc(var(--head-h) + 8px)}
+.sec{padding:88px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,4.2vw,46px);font-weight:700;max-width:16ch}
+.sec-head p{margin:0;max-width:46ch;color:var(--muted)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:2px;background:var(--accent)}
+
+/* buttons */
+.btn{--h:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h);padding:0 26px;border-radius:999px;font:700 16px/1 Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{background:var(--accent-2);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.14);transform:translateY(-2px)}
+.btn-dark{background:var(--light-ink);color:#fff}
+.btn-dark:hover{background:#000;transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+.head{position:fixed;inset:0 0 auto;z-index:50;height:var(--head-h);transition:background-color .3s ease,box-shadow .3s ease}
+.head.is-solid{background:rgba(14,17,22,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.head .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;flex:none;height:46px}
+.logo img{height:46px;width:auto}
+.logo-text{font:800 20px/1.1 Unbounded,sans-serif;color:#fff;text-decoration:none;letter-spacing:.01em;min-width:0}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;color:rgba(255,255,255,.82);transition:color .2s}
+.nav a:hover{color:var(--accent)}
+.head-phone{display:flex;align-items:center;gap:10px;margin-left:8px;text-decoration:none;font-weight:800;font-size:16px;white-space:nowrap}
+.head-phone span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}
+.head-phone svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;min-height:min(92svh,860px);display:flex;align-items:flex-end;padding:calc(var(--head-h) + 60px) 0 120px;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:35% 40%;transform:scale(1.04);animation:heroZoom 14s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,12,16,.92) 0%,rgba(10,12,16,.75) 42%,rgba(10,12,16,.25) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(14,17,22,0) 38%)}
+.hero::after{content:"";position:absolute;right:-60px;bottom:90px;width:340px;height:14px;z-index:-1;background:repeating-linear-gradient(135deg,var(--accent) 0 16px,transparent 16px 32px);opacity:.85}
+.hero h1{font-size:clamp(32px,5.6vw,68px);font-weight:800;max-width:15ch;text-wrap:balance}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#d6dde7;max-width:52ch;margin:22px 0 34px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* trust */
+.trust{position:relative;z-index:2;margin-top:-70px}
+.trust-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tile{background:var(--surface);padding:26px 22px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.tile b{font:800 clamp(24px,2.6vw,34px)/1.05 Unbounded,sans-serif;color:var(--accent);overflow-wrap:normal;word-break:normal;hyphens:manual}
+.tile b.small{font-size:clamp(17px,1.6vw,20px);line-height:1.2}
+.tile span{color:var(--muted);font-size:14px;line-height:1.45}
+
+/* services (light) */
+.services{background:var(--light);color:var(--light-ink)}
+.services .sec-head p{color:var(--light-muted)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;counter-reset:grp}
+.svc{background:var(--light-card);border-radius:var(--radius);padding:26px 26px 18px;border:1px solid #e3e7ee;transition:box-shadow .25s ease,transform .25s ease;counter-increment:grp}
+.svc:hover{box-shadow:0 18px 40px -20px rgba(18,24,32,.28);transform:translateY(-3px)}
+.svc h3{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;margin-bottom:14px}
+.svc h3::before{content:counter(grp,decimal-leading-zero);display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;font:700 14px/1 Unbounded,sans-serif}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-top:1px dashed #dde2ea;font-size:15px}
+.svc li:first-child{border-top:0}
+.svc .n{flex:1 1 auto;min-width:0}
+.svc .n small{display:block;color:var(--light-muted);font-size:13px;line-height:1.4}
+.svc .p{flex:none;font-weight:800;white-space:nowrap;color:var(--light-ink)}
+
+/* why */
+.why{background:var(--bg-2)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:why}
+.why-card{position:relative;padding:30px 26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);overflow:hidden;counter-increment:why}
+.why-card::before{content:counter(why,decimal-leading-zero);display:block;font:800 52px/1 Unbounded,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--accent);margin-bottom:22px;opacity:.9}
+.why-card::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--accent);transition:width .4s ease}
+.why-card:hover::after{width:100%}
+.why-card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.why-card p{margin:0;color:var(--muted);font-size:15px}
+
+/* gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.gal-item{position:relative;margin:0;border-radius:14px;overflow:hidden;background:var(--surface);cursor:zoom-in;border:0;padding:0;color:inherit;font:inherit;text-align:left}
+.gal-item.wide{grid-column:span 2}
+.gal-item.tall{grid-row:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0))}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,8,11,.94);display:none;align-items:center;justify-content:center;padding:56px 12px 70px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;object-fit:contain}
+.lb-cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#d6dde7;font-weight:600;padding:0 70px}
+.lb-btn{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background-color .2s}
+.lb-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.lb-btn svg{width:22px;height:22px}
+.lb-close{top:10px;right:12px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+
+/* reviews */
+.reviews{background:var(--bg-2)}
+.rv-nav{display:flex;gap:10px}
+.rv-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.rv-nav button:hover{background:var(--accent);color:var(--accent-ink)}
+.rv-nav svg{width:20px;height:20px}
+.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;overscroll-behavior-x:contain}
+.rv{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:18px;padding:28px 26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.rv .stars{color:var(--accent);font-weight:800;letter-spacing:.08em}
+.rv blockquote{margin:0;flex:1;font-size:15.5px;line-height:1.65;color:#dbe2ec}
+.rv figcaption{display:flex;flex-direction:column;gap:2px;padding-top:16px;border-top:1px solid var(--line)}
+.rv figcaption b{font-weight:700}
+.rv figcaption a{color:var(--muted);font-size:14px;text-decoration:none}
+.rv figcaption a:hover{color:var(--accent)}
+
+/* contacts */
+.ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:stretch}
+.ct-list{list-style:none;margin:0;padding:0;display:grid;gap:2px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.ct-list li{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;padding:15px 20px;background:var(--surface)}
+.ct-list span{color:var(--muted);font-size:14px}
+.ct-list a,.ct-list b{font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.ct-list a:hover{color:var(--accent)}
+.route{margin-top:20px;padding:22px 22px;border-radius:var(--radius);background:linear-gradient(135deg,var(--brand-2),var(--brand));}
+.route h3{font-size:17px;margin-bottom:8px}
+.route p{margin:0;color:var(--route-ink);font-size:15px}
+.map{position:relative;min-height:420px;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* final cta */
+.cta{position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);isolation:isolate}
+.cta::before{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;border:70px solid rgba(0,0,0,.07);z-index:-1}
+.cta::after{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(135deg,var(--accent-ink) 0 16px,transparent 16px 32px);opacity:.9}
+.cta .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:28px 60px;align-items:center}
+.cta h2{font-size:clamp(28px,4.4vw,50px);font-weight:800}
+.cta p{margin:0 0 26px;font-size:18px;font-weight:500}
+.cta-btns{display:flex;flex-wrap:wrap;gap:14px}
+.cta .btn-ghost{color:var(--accent-ink);border-color:var(--accent-ink);background:transparent;backdrop-filter:none}
+.cta .btn-ghost:hover{background:var(--accent-ink);color:#fff}
+
+/* footer */
+.foot{padding:34px 0 40px;color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.foot a{text-decoration:none}
+
+/* mobile call bar */
+.mbar{display:none}
+
+/* reveal */
+.rv-in{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv-in.on{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .trust-grid{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trust-grid .tile:last-child:nth-child(odd){grid-column:1/-1}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .rv-track{grid-auto-columns:calc((100% - 20px)/2)}
+  .gal-grid{grid-template-columns:repeat(3,1fr)}
+  .nav{display:none}
+  .head-phone{margin-left:auto}
+}
+@media (max-width:760px){
+  :root{--head-h:62px}
+  .sec{padding:64px 0}
+  .sec-head{margin-bottom:28px}
+  .hero{min-height:auto;padding:calc(var(--head-h) + 120px) 0 110px}
+  .hero::before{background:linear-gradient(180deg,rgba(10,12,16,.55) 0%,rgba(10,12,16,.78) 45%,var(--bg) 100%)}
+  .hero::after{width:200px;bottom:84px}
+  .hero h1{font-size:min(32px,8.2vw)}
+  .hero-btns .btn{flex:1 1 100%}
+  .trust{margin-top:-60px}
+  .tile{padding:20px 16px;min-height:0}
+  .svc-grid{grid-template-columns:1fr}
+  .svc{padding:22px 18px 12px}
+  .why-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}
+  .gal-item.wide{grid-column:span 2}
+  .gal-item span{font-size:12.5px;padding:26px 10px 8px}
+  .rv-nav{display:none}
+  .rv-track{grid-auto-columns:calc(100vw - 72px);gap:14px}
+  .ct-grid{grid-template-columns:1fr}
+  .ct-list li{grid-template-columns:1fr;gap:2px;padding:14px 16px}
+  .map{min-height:320px}
+  .cta .wrap{grid-template-columns:1fr}
+  .cta-btns .btn{flex:1 1 100%}
+  .head-phone b{display:none}
+  .logo{height:42px}
+  .logo img{height:40px}
+  .logo-text{font-size:14px;line-height:1.15;flex:1 1 auto;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .foot{padding-bottom:100px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,17,22,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .mbar .btn{--h:50px;padding:0 12px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv-in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M21.4 3.2 2.9 10.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1-1.4zM8.6 13l9.9-6.3c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="logo logo-text" href="#top" aria-label="Рессора">Рессора</a>
+    <nav class="nav" aria-label="Меню">
+      <a href="#services">Работы и услуги</a>
+      <a href="#gallery">Фото из сервиса</a>
+      <a href="#reviews">Отзывы клиентов</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="head-phone" href="tel:+79048793444" aria-label="+7 (904) 879-34-44"><span><svg><use href="#i-phone"/></svg></span><b>+7 (904) 879-34-44</b></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="img/facade.webp" srcset="img/sm/facade.webp 800w, img/facade.webp 1600w" sizes="100vw" alt="Фасад автосервиса Рессора" width="1600" height="1067" fetchpriority="high">
+  </div>
+  <div class="wrap">
+    <h1>Автосервис Рессора в Сургуте</h1>
+    <p>Ремонт ходовой, компьютерная диагностика, замена масла, развал-схождение, стартеры и генераторы. Улица Рационализаторов, 19. Пн–сб 9:00&#8288;–&#8288;19:00.</p>
+    <div class="hero-btns">
+      <a class="btn btn-accent" href="tel:+79048793444"><svg><use href="#i-phone"/></svg>Позвонить</a>
+      <a class="btn btn-ghost" href="tel:+79048793444"><svg><use href="#i-phone"/></svg>Записаться</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TRUST -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="tile rv-in"><b>4.6</b><span>рейтинг на Яндекс Картах, 52 оценки</span></div>
+      <div class="tile rv-in"><b>4.7</b><span>рейтинг в 2ГИС</span></div>
+      <div class="tile rv-in"><b class="small">Пн–сб 9:00&#8288;–&#8288;19:00</b><span>часы работы, воскресенье выходной</span></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 3. SERVICES -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Работы и услуги</h2>
+      <p>Стоимость уточняйте по телефону</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc rv-in">
+        <h3>Ходовая и тормоза</h3>
+        <ul>
+          <li><span class="n">Ремонт ходовой части</span></li>
+          <li><span class="n">Ремонт пневмоподвески</span></li>
+          <li><span class="n">Ремонт стоек</span></li>
+          <li><span class="n">Проточка тормозных дисков</span></li>
+          <li><span class="n">Развал-схождение</span></li>
+          
+        </ul>
+      </article>
+      <article class="svc rv-in">
+        <h3>Диагностика и электрика</h3>
+        <ul>
+          <li><span class="n">Компьютерная диагностика</span></li>
+          <li><span class="n">Ремонт электронных систем</span></li>
+          <li><span class="n">Ремонт стартеров и генераторов</span></li>
+          <li><span class="n">Автосигнализации</span></li>
+          
+        </ul>
+      </article>
+      <article class="svc rv-in">
+        <h3>Масло и обслуживание</h3>
+        <ul>
+          <li><span class="n">Замена масла</span></li>
+          <li><span class="n">Базовое обслуживание</span></li>
+          <li><span class="n">Предпусковые подогреватели двигателя</span></li>
+          <li><span class="n">Ремонт выхлопных систем</span></li>
+          
+        </ul>
+      </article>
+      <article class="svc rv-in">
+        <h3>Шины и колёса</h3>
+        <ul>
+          <li><span class="n">Шиномонтаж</span></li>
+          
+        </ul>
+      </article>
+      <article class="svc rv-in">
+        <h3>Мойка и химчистка</h3>
+        <ul>
+          <li><span class="n">Ручная автомойка</span></li>
+          <li><span class="n">Химчистка</span></li>
+          
+        </ul>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 4. WHY -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <div class="sec-head"><h2>Почему к нам</h2></div>
+    <div class="why-grid">
+      <article class="why-card rv-in"><h3>Работаем с разными марками.</h3><p>В 2ГИС указаны японские, корейские, европейские и отечественные авто: от Toyota и Kia до BMW, Lada и УАЗ. Клиенты пишут про Шевроле, Киа, Тойоту и Рено.</p></article>
+      <article class="why-card rv-in"><h3>Запчасти подберут на месте.</h3><p>При сервисе есть магазин: подбирают запчасти и меняют. Клиенты пишут про оригинальные запчасти и быструю доставку.</p></article>
+      <article class="why-card rv-in"><h3>Показывают, что сделали.</h3><p>По отзывам, мастера объясняют работы и присылают фотоотчёт: как было и как стало.</p></article>
+      <article class="why-card rv-in"><h3>Запись по телефону и удобное ожидание.</h3><p>Можно позвонить и договориться о времени. Пока идёт работа, можно подождать в комнате для клиентов, есть Wi-Fi. Оплата картой, наличными, через банк или по QR-коду.</p></article>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 5. GALLERY -->
+<section class="sec gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head"><h2>Фото из сервиса</h2></div>
+    <div class="gal-grid">
+      <button class="gal-item tall" type="button" data-full="img/workshop-1.webp" data-cap="Цех со стендом развала"><img src="img/sm/workshop-1.webp" alt="Цех со стендом развала" width="450" height="800" loading="lazy" decoding="async"><span>Цех со стендом развала</span></button>
+      <button class="gal-item tall" type="button" data-full="img/work-oil-change.webp" data-cap="Замена масла на подъёмнике"><img src="img/sm/work-oil-change.webp" alt="Замена масла на подъёмнике" width="450" height="800" loading="lazy" decoding="async"><span>Замена масла на подъёмнике</span></button>
+      <button class="gal-item tall" type="button" data-full="img/work-hood-strut.webp" data-cap="Открытый капот, моторный отсек"><img src="img/sm/work-hood-strut.webp" alt="Открытый капот, моторный отсек" width="450" height="800" loading="lazy" decoding="async"><span>Открытый капот, моторный отсек</span></button>
+      <button class="gal-item tall" type="button" data-full="img/work-brakes.webp" data-cap="Тормозной механизм с новыми колодками"><img src="img/sm/work-brakes.webp" alt="Тормозной механизм с новыми колодками" width="450" height="800" loading="lazy" decoding="async"><span>Тормозной механизм с новыми колодками</span></button>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 6. REVIEWS -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Отзывы клиентов</h2>
+      <div class="rv-nav"><button type="button" data-dir="-1" aria-label="&larr;"><svg><use href="#i-left"/></svg></button><button type="button" data-dir="1" aria-label="&rarr;"><svg><use href="#i-right"/></svg></button></div>
+    </div>
+    <div class="rv-track" id="rvTrack">
+      <figure class="rv">
+        <div class="stars">5★</div>
+        <blockquote>«Отличный сервис. Цены приемлемые. Качество на высоте. Обращался несколько раз - ни разу не пришлось возвращаться. Удобно: и запчасти подберут и поменяют. Особый респект Грише.»</blockquote>
+        <figcaption><b>Сергей Гладышев</b><a href="https://yandex.ru/maps/org/21143614573/reviews/" target="_blank" rel="noopener">Яндекс Карты, 27 июля 2024</a></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="stars">5★</div>
+        <blockquote>«Теперь я точно знаю, где буду лечить свою машинку (Шевроле Авео 2012г/в). … Спокойный и внимательный Александр, все расспросил, посмотрел, озвучил работы, запчасти и их стоимость, срок ожидания. Впервые столкнулась с тем, когда присылают фото отчет о проделанной работе (до и после)!👍 … Виктор, Григорий и Александр отличная команда! Спасибо большое✊ Рекомендую от чистого сердца❤️»</blockquote>
+        <figcaption><b>Елена Нарбекова</b><a href="https://2gis.ru/surgut/firm/70000001018275383/tab/reviews" target="_blank" rel="noopener">2ГИС, 6 июня 2025</a></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="stars">5★</div>
+        <blockquote>«Здравствуйте. Сегодня мне нужно было срочно сделать развал схождение. Выбрала данное сто, позвонила, тут же договорилась в течении часа. Приехала и все быстренько сделали, в течение 30 минут. Григорий мастер. Встретил он приветливо. Предложил ожидать в комнате для клиентов. Качественно быстро молодцы.»</blockquote>
+        <figcaption><b>Минзаля Я</b><a href="https://2gis.ru/surgut/firm/70000001018275383/tab/reviews" target="_blank" rel="noopener">2ГИС, 30 октября 2024</a></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="stars">5★</div>
+        <blockquote>«Отзывчивый и компетентный персонал, быстро нашли и устранили неисправность. Большое спасибо Григорию и Виктору за помощь»</blockquote>
+        <figcaption><b>Swaridze R.</b><a href="https://yandex.ru/maps/org/21143614573/reviews/" target="_blank" rel="noopener">Яндекс Карты, 26 мая 2025</a></figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="stars">5★</div>
+        <blockquote>«Грамотные специалисты. Обслуживаю тойотку и реношечку.»</blockquote>
+        <figcaption><b>Владимир Гаврилов</b><a href="https://yandex.ru/maps/org/21143614573/reviews/" target="_blank" rel="noopener">Яндекс Карты, 12 марта 2025</a></figcaption>
+      </figure>
+      
+    </div>
+  </div>
+</section>
+
+<!-- 7. CONTACTS -->
+<section class="sec contacts" id="contacts">
+  <div class="wrap">
+    <div class="sec-head"><h2>Контакты</h2></div>
+    <div class="ct-grid">
+      <div>
+        <ul class="ct-list">
+          <li><span>Адрес</span><b>Сургут, улица Рационализаторов, 19</b></li>
+          <li><span>Телефон</span><a href="tel:+79048793444">+7 (904) 879-34-44</a></li>
+          <li><span>WhatsApp</span><a href="https://wa.me/79048793444" target="_blank" rel="noopener">+7&nbsp;904&nbsp;879-34-44</a></li>
+          <li><span>Часы</span><b>Пн–сб 9:00&#8288;–&#8288;19:00, воскресенье выходной</b></li>
+          
+        </ul>
+        <div class="route">
+          <h3>Как нас найти</h3>
+          <p>Посёлок Чёрный Мыс, Восточный район.</p>
+        </div>
+      </div>
+      <div class="map" id="map" data-src="https://yandex.ru/map-widget/v1/?ll=73.482307%2C61.249725&amp;z=16&amp;pt=73.482307%2C61.249725%2Cpm2rdm">
+        <noscript><iframe src="https://yandex.ru/map-widget/v1/?ll=73.482307%2C61.249725&amp;z=16&amp;pt=73.482307%2C61.249725%2Cpm2rdm" title="Рессора" loading="lazy"></iframe></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FINAL CTA -->
+<section class="sec cta" id="cta">
+  <div class="wrap">
+    <h2>Запишитесь на ремонт</h2>
+    <div>
+      <p>Позвоните или напишите в WhatsApp: договоримся о времени и подскажем по стоимости. Ждём с понедельника по субботу с 9 до 19 на Рационализаторов, 19.</p>
+      <div class="cta-btns">
+        <a class="btn btn-dark" href="tel:+79048793444"><svg><use href="#i-phone"/></svg>Позвонить +7 (904) 879-34-44</a>
+        <a class="btn btn-ghost" href="https://wa.me/79048793444" target="_blank" rel="noopener"><svg><use href="#i-send"/></svg>Написать в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Рессора</span>
+    <span>Сургут, улица Рационализаторов, 19</span>
+    <a href="tel:+79048793444">+7 (904) 879-34-44</a>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-accent" href="tel:+79048793444"><svg><use href="#i-phone"/></svg>Позвонить</a>
+  <a class="btn btn-ghost" href="tel:+79048793444"><svg><use href="#i-phone"/></svg>Записаться</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
+  <img id="lbImg" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="&times;"><svg><use href="#i-close"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="&larr;"><svg><use href="#i-left"/></svg></button>
+  <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="&rarr;"><svg><use href="#i-right"/></svg></button>
+</div>
+
+<script>
+(function(){
+  var head=document.getElementById('head');
+  function onScroll(){head.classList.toggle('is-solid',window.scrollY>40)}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  // reveal on scroll
+  var els=document.querySelectorAll('.rv-in');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('on')});
+
+  // lazy map
+  var map=document.getElementById('map');
+  function loadMap(){if(map.dataset.done)return;map.dataset.done=1;var f=document.createElement('iframe');f.src=map.dataset.src;f.title=document.title;f.loading='lazy';f.setAttribute('allowfullscreen','');map.appendChild(f)}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){loadMap();o.disconnect()}},{rootMargin:'400px'}).observe(map)} else loadMap();
+
+  // reviews arrows
+  var tr=document.getElementById('rvTrack');
+  document.querySelectorAll('.rv-nav button').forEach(function(b){b.addEventListener('click',function(){var c=tr.querySelector('.rv');tr.scrollBy({left:(c?c.offsetWidth+20:300)*+b.dataset.dir,behavior:'smooth'})})});
+
+  // lightbox
+  var items=[].slice.call(document.querySelectorAll('.gal-item')),lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),cur=0,sx=null;
+  function show(i){cur=(i+items.length)%items.length;var it=items[cur];img.src=it.dataset.full;img.alt=it.dataset.cap;cap.textContent=it.dataset.cap}
+  function open(i){show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.querySelector('.lb-close').focus()}
+  function close(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';items[cur].focus()}
+  items.forEach(function(it,i){it.addEventListener('click',function(){open(i)})});
+  lb.addEventListener('click',function(e){var b=e.target.closest('[data-lb]');if(b){b.dataset.lb==='close'?close():show(cur+ +b.dataset.lb)}else if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
+})();
+</script>
+</body>
+</html>
